@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1: Local Community – 50 Câu Từ Vựng & Ngữ Pháp</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9fc;--surface:#fff;--primary:#1a3a6b;--accent:#1565c0;--green:#2e7d32;--red:#c62828;--orange:#e65100;--border:#dde3ef;--text:#1c1c1c;--muted:#5a6a8a;--radius:10px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+#intro{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a3a6b,#0d1f3c);}
+.intro-card{background:var(--surface);border-radius:16px;padding:44px 36px;max-width:480px;width:92%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.3);}
+.badge{display:inline-block;background:#e8edf8;color:var(--primary);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:14px;letter-spacing:1.5px;text-transform:uppercase;}
+.intro-card h1{font-family:'Playfair Display',serif;font-size:21px;color:var(--primary);line-height:1.4;margin-bottom:6px;}
+.intro-card h2{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:16px;}
+.intro-card p{color:var(--muted);font-size:13px;margin-bottom:20px;line-height:1.6;}
+.chips{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;}
+.chip{background:#e8edf8;color:var(--primary);font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;}
+.intro-card input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);font-size:15px;font-family:inherit;outline:none;background:#f8f9fc;color:var(--text);margin-bottom:14px;}
+.intro-card input:focus{border-color:var(--primary);}
+.btn-start{width:100%;padding:13px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;}
+#quiz{display:none;}
+.quiz-header{position:sticky;top:0;z-index:100;background:var(--primary);color:#fff;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.htitle{font-size:13px;font-weight:600;opacity:0.9;}
+.hname{font-size:12px;opacity:0.7;}
+.hright{display:flex;align-items:center;gap:12px;}
+.prog{font-size:12px;opacity:0.85;}
+.timer-box{background:rgba(255,255,255,0.15);border-radius:8px;padding:5px 14px;font-size:19px;font-weight:700;letter-spacing:2px;font-family:monospace;min-width:80px;text-align:center;}
+.timer-box.urgent{background:rgba(198,40,40,0.8);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.pb-wrap{background:rgba(255,255,255,0.15);height:4px;}
+.pb-fill{height:4px;background:#64b5f6;transition:width 0.3s;width:0%;}
+.qbody{max-width:840px;margin:0 auto;padding:24px 18px 80px;}
+.sec-header{background:var(--primary);color:#fff;border-radius:10px;padding:13px 18px;margin:26px 0 14px;font-size:13px;line-height:1.6;}
+.sec-header strong{display:block;font-size:14.5px;margin-bottom:3px;}
+.word-bank{background:#fffef5;border:1.5px solid #e8d96a;border-radius:10px;padding:14px 18px;margin-bottom:14px;font-size:13.5px;line-height:2;text-align:center;font-weight:600;color:#5d4037;}
+.word-bank span{display:inline-block;background:#fff;border:1px solid #e8d96a;border-radius:16px;padding:3px 12px;margin:3px;}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:10px;}
+.qnum{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:7px;}
+.qtext{font-size:14.5px;font-weight:500;line-height:1.7;margin-bottom:12px;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.olabel{display:flex;align-items:center;gap:9px;padding:9px 13px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.15s;font-size:13.5px;user-select:none;}
+.olabel:hover{border-color:var(--primary);background:#eef2fb;}
+.olabel input{display:none;}
+.okey{min-width:22px;height:22px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0;}
+.olabel.sel{border-color:var(--primary);background:#e8edf8;}
+.olabel.sel .okey{background:var(--primary);color:#fff;}
+.fill-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.fill-inp{border:none;border-bottom:2px solid var(--border);outline:none;font-size:14px;font-family:inherit;padding:5px 8px;min-width:180px;flex:1;background:transparent;}
+.fill-inp:focus{border-color:var(--primary);}
+.tag{font-size:11px;font-weight:600;color:var(--muted);background:#f0f4ff;padding:2px 8px;border-radius:4px;flex-shrink:0;}
+.rw-prompt{font-size:14px;color:var(--muted);margin-top:8px;}
+.rw-inp{width:100%;border:none;border-bottom:2px solid var(--border);outline:none;font-size:14px;font-family:inherit;padding:6px 4px;background:transparent;margin-top:4px;}
+.rw-inp:focus{border-color:var(--primary);}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 -4px 12px rgba(0,0,0,0.08);}
+.nav-info{font-size:13px;color:var(--muted);font-weight:600;}
+.btn-sub{background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:12px 30px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;}
+#result{display:none;}
+.res-hdr{background:linear-gradient(135deg,#1a3a6b,#0d1f3c);color:#fff;padding:40px 24px 32px;text-align:center;}
+.res-hdr h2{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px;}
+.res-sub{opacity:0.75;font-size:13px;margin-bottom:22px;}
+.sc-circle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:128px;height:128px;border-radius:50%;border:4px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);margin-bottom:16px;}
+.sc-num{font-size:36px;font-weight:700;line-height:1;}
+.sc-tot{font-size:12px;opacity:0.7;}
+.res-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px;}
+.stat-box{background:rgba(255,255,255,0.12);border-radius:10px;padding:9px 14px;text-align:center;}
+.stat-box .val{font-size:18px;font-weight:700;}
+.stat-box .lbl{font-size:10px;opacity:0.7;text-transform:uppercase;letter-spacing:1px;}
+.retry-banner{background:linear-gradient(135deg,#bf360c,#7f0000);color:#fff;border-radius:12px;padding:22px 24px;margin:16px 16px 0;text-align:center;}
+.retry-banner h3{font-size:18px;font-weight:700;margin-bottom:7px;}
+.retry-banner p{font-size:13px;opacity:0.9;margin-bottom:12px;line-height:1.6;}
+.retry-badge{display:inline-block;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.5);border-radius:20px;padding:3px 13px;font-size:13px;font-weight:700;margin-bottom:10px;}
+.btn-retry{background:#fff;color:#bf360c;border:none;border-radius:var(--radius);padding:10px 28px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;}
+.res-body{max-width:840px;margin:0 auto;padding:24px 18px 60px;}
+.rst{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+.rcard{border-radius:10px;padding:12px 16px;margin-bottom:9px;border-left:4px solid transparent;font-size:14px;}
+.rcard.ok{background:#e8f5e9;border-color:var(--green);}
+.rcard.no{background:#fdecea;border-color:var(--red);}
+.rcard.open{background:#f0f4ff;border-color:var(--accent);}
+.rcard .rq{font-weight:600;margin-bottom:5px;line-height:1.6;}
+.rcard .ra{color:var(--green);font-weight:600;}
+.rcard .rno{color:var(--red);}
+.rcard .ak{color:var(--green);font-weight:600;margin-top:4px;font-size:13px;}
+.rcard .rh{color:#5a6a8a;font-size:12px;margin-top:3px;}
+.pbtn{display:block;margin:0 auto 16px;padding:11px 30px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;}
+.score-summary{background:var(--surface);border-radius:12px;padding:16px 20px;margin-bottom:16px;border:1px solid var(--border);font-size:14px;}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0f4ff;}
+.srow:last-child{border-bottom:none;}
+.slabel{color:var(--muted);}
+.sval{font-weight:700;}
+.sval.ok{color:var(--green);}
+.sval.no{color:var(--red);}
+@media(max-width:600px){.opts{grid-template-columns:1fr;}.qbody,.res-body{padding:14px 10px 80px;}.qcard{padding:14px;}}
+@media print{.quiz-header,.nav-bar,.pbtn,.retry-banner{display:none!important;}body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-card">
+    <div class="badge">Global Success 9</div>
+    <h1>Đề Kiểm Tra Từ Vựng &amp; Ngữ Pháp</h1>
+    <h2>Unit 1 – Local Community</h2>
+    <p>Phrasal Verbs · Word Form · Vocabulary · Rewrite · Pronunciation · Word Stress<br>Điền tên trước khi bắt đầu.</p>
+    <div class="chips">
+      <span class="chip">📝 50 câu</span>
+      <span class="chip">⏱ 45 phút</span>
+      <span class="chip">🎯 Cần ≤ 10 câu sai</span>
+      <span class="chip">📝 Tự luận chấm tự động</span>
+      <span class="chip">🔄 Làm lại nếu sai &gt;10 hoặc tự luận sai</span>
+    </div>
+    <input type="text" id="studentName" placeholder="Nhập họ và tên của bạn..." maxlength="60"/>
+    <button class="btn-start" onclick="startQuiz()">Bắt đầu làm bài →</button>
+  </div>
+</div>
+
+<div id="quiz">
+  <div class="quiz-header">
+    <div><div class="htitle">Unit 1: Local Community – 50 Câu</div><div class="hname" id="hName"></div></div>
+    <div class="hright"><span class="prog" id="progText">0/50</span><div class="timer-box" id="timer">45:00</div></div>
+  </div>
+  <div class="pb-wrap"><div class="pb-fill" id="pbFill"></div></div>
+
+  <div class="qbody">
+
+    <div class="sec-header"><strong>I. Phrasal Verbs (10 câu)</strong>Hoàn thành các câu sau bằng cụm động từ phù hợp trong khung. Mỗi cụm chỉ dùng 1 lần.</div>
+    <div class="word-bank">
+      <span>move in</span><span>find out</span><span>pass down</span><span>break down</span><span>cut down on</span><span>run out of</span><span>look around</span><span>get on with</span><span>take care of</span><span>come back</span>
+    </div>
+
+    <div class="qcard"><div class="qnum">Question 1</div><div class="qtext">The Smiths just _______ to their new house in the suburb last weekend.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-1" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 2</div><div class="qtext">We need to _______ how to repair the broken water pipe before it floods the kitchen.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-2" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 3</div><div class="qtext">My grandfather always _______ his fishing skills to the younger members of the family.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-3" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 4</div><div class="qtext">The old generator suddenly _______ during the storm, leaving us without electricity.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-4" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 5</div><div class="qtext">You should _______ the amount of sugar you eat every day to stay healthy.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-5" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 6</div><div class="qtext">We can't make spring rolls today because we have _______ rice paper.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-6" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 7</div><div class="qtext">The tourists decided to _______ the old craft village before it got dark.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-7" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 8</div><div class="qtext">It's important to _______ your neighbours so that you can build a friendly community.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-8" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 9</div><div class="qtext">Who will _______ the children while you are away on the business trip?</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-9" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 10</div><div class="qtext">After the school trip, the students will _______ to school by 5 p.m.</div>
+      <div class="fill-row"><input class="fill-inp" id="pv-10" placeholder="..."></div></div>
+
+    <div class="sec-header"><strong>II. Word Form (10 câu) – Tự luận</strong>Cho dạng đúng của từ trong ngoặc để hoàn thành câu.</div>
+
+    <div class="qcard"><div class="qnum">Question 11</div><div class="qtext">People in this area enjoy many _______ activities, such as cleaning the park together.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-1" placeholder="..."><span class="tag">(COMMUNITY)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 12</div><div class="qtext">Looking after the environment is everyone's _______.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-2" placeholder="..."><span class="tag">(RESPONSIBLE)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 13</div><div class="qtext">Firefighters provide _______ for the whole neighbourhood when accidents happen.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-3" placeholder="..."><span class="tag">(PROTECT)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 14</div><div class="qtext">The police officer gave clear _______ on how to sort rubbish properly.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-4" placeholder="..."><span class="tag">(INSTRUCT)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 15</div><div class="qtext">The _______ of old crafts like pottery is very important for our culture.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-5" placeholder="..."><span class="tag">(PRESERVE)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 16</div><div class="qtext">The lotus flower often _______ purity in Vietnamese culture.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-6" placeholder="..."><span class="tag">(SYMBOL)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 17</div><div class="qtext">This recipe has remained the same since it was _______ created by my great-grandmother.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-7" placeholder="..."><span class="tag">(ORIGINAL)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 18</div><div class="qtext">Older _______ often teach traditional skills to younger people in the village.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-8" placeholder="..."><span class="tag">(GENERATE)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 19</div><div class="qtext">My _______ is a friendly place with lots of community spirit.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-9" placeholder="..."><span class="tag">(NEIGHBOUR)</span></div></div>
+
+    <div class="qcard"><div class="qnum">Question 20</div><div class="qtext">These lanterns have a long _______ history in our craft village.</div>
+      <div class="fill-row"><input class="fill-inp" id="wf-10" placeholder="..."><span class="tag">(TRADITION)</span></div></div>
+
+    <div class="sec-header"><strong>III. Vocabulary (10 câu)</strong>Chọn đáp án đúng (a, b, c hoặc d) để hoàn thành câu.</div>
+
+    <div class="qcard"><div class="qnum">Question 21</div><div class="qtext">People who buy and use products and services are called _______.</div>
+      <div class="opts">
+        <label class="olabel" id="L0-0" onclick="sel(0,0)"><input type="radio" name="q0"><span class="okey">A</span><span>artisans</span></label>
+        <label class="olabel" id="L0-1" onclick="sel(0,1)"><input type="radio" name="q0"><span class="okey">B</span><span>consumers</span></label>
+        <label class="olabel" id="L0-2" onclick="sel(0,2)"><input type="radio" name="q0"><span class="okey">C</span><span>generations</span></label>
+        <label class="olabel" id="L0-3" onclick="sel(0,3)"><input type="radio" name="q0"><span class="okey">D</span><span>neighbours</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 22</div><div class="qtext">A bag full of old newspapers and food waste should go into the _______.</div>
+      <div class="opts">
+        <label class="olabel" id="L1-0" onclick="sel(1,0)"><input type="radio" name="q1"><span class="okey">A</span><span>bin</span></label>
+        <label class="olabel" id="L1-1" onclick="sel(1,1)"><input type="radio" name="q1"><span class="okey">B</span><span>layer</span></label>
+        <label class="olabel" id="L1-2" onclick="sel(1,2)"><input type="radio" name="q1"><span class="okey">C</span><span>property</span></label>
+        <label class="olabel" id="L1-3" onclick="sel(1,3)"><input type="radio" name="q1"><span class="okey">D</span><span>uniform</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 23</div><div class="qtext">The Eiffel Tower is a famous _______ that millions of visitors come to see every year.</div>
+      <div class="opts">
+        <label class="olabel" id="L2-0" onclick="sel(2,0)"><input type="radio" name="q2"><span class="okey">A</span><span>tourist attraction</span></label>
+        <label class="olabel" id="L2-1" onclick="sel(2,1)"><input type="radio" name="q2"><span class="okey">B</span><span>craft village</span></label>
+        <label class="olabel" id="L2-2" onclick="sel(2,2)"><input type="radio" name="q2"><span class="okey">C</span><span>workshop</span></label>
+        <label class="olabel" id="L2-3" onclick="sel(2,3)"><input type="radio" name="q2"><span class="okey">D</span><span>water bill</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 24</div><div class="qtext">Local _______ in this village still make pottery and lanterns entirely by hand.</div>
+      <div class="opts">
+        <label class="olabel" id="L3-0" onclick="sel(3,0)"><input type="radio" name="q3"><span class="okey">A</span><span>artisans</span></label>
+        <label class="olabel" id="L3-1" onclick="sel(3,1)"><input type="radio" name="q3"><span class="okey">B</span><span>consumers</span></label>
+        <label class="olabel" id="L3-2" onclick="sel(3,2)"><input type="radio" name="q3"><span class="okey">C</span><span>generations</span></label>
+        <label class="olabel" id="L3-3" onclick="sel(3,3)"><input type="radio" name="q3"><span class="okey">D</span><span>goods</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 25</div><div class="qtext">Many shops sell traditional _______ such as paper fans and conical hats for tourists to take home.</div>
+      <div class="opts">
+        <label class="olabel" id="L4-0" onclick="sel(4,0)"><input type="radio" name="q4"><span class="okey">A</span><span>souvenirs</span></label>
+        <label class="olabel" id="L4-1" onclick="sel(4,1)"><input type="radio" name="q4"><span class="okey">B</span><span>rubbish</span></label>
+        <label class="olabel" id="L4-2" onclick="sel(4,2)"><input type="radio" name="q4"><span class="okey">C</span><span>uniforms</span></label>
+        <label class="olabel" id="L4-3" onclick="sel(4,3)"><input type="radio" name="q4"><span class="okey">D</span><span>bills</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 26</div><div class="qtext">Workers at the factory wear a special _______ so customers can recognise them easily.</div>
+      <div class="opts">
+        <label class="olabel" id="L5-0" onclick="sel(5,0)"><input type="radio" name="q5"><span class="okey">A</span><span>handicraft</span></label>
+        <label class="olabel" id="L5-1" onclick="sel(5,1)"><input type="radio" name="q5"><span class="okey">B</span><span>uniform</span></label>
+        <label class="olabel" id="L5-2" onclick="sel(5,2)"><input type="radio" name="q5"><span class="okey">C</span><span>layer</span></label>
+        <label class="olabel" id="L5-3" onclick="sel(5,3)"><input type="radio" name="q5"><span class="okey">D</span><span>fragrance</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 27</div><div class="qtext">Artisans use a traditional _______ to preserve fish for several months.</div>
+      <div class="opts">
+        <label class="olabel" id="L6-0" onclick="sel(6,0)"><input type="radio" name="q6"><span class="okey">A</span><span>technique</span></label>
+        <label class="olabel" id="L6-1" onclick="sel(6,1)"><input type="radio" name="q6"><span class="okey">B</span><span>purpose</span></label>
+        <label class="olabel" id="L6-2" onclick="sel(6,2)"><input type="radio" name="q6"><span class="okey">C</span><span>function</span></label>
+        <label class="olabel" id="L6-3" onclick="sel(6,3)"><input type="radio" name="q6"><span class="okey">D</span><span>property</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 28</div><div class="qtext">This handmade soap has a lovely _______ of fresh flowers.</div>
+      <div class="opts">
+        <label class="olabel" id="L7-0" onclick="sel(7,0)"><input type="radio" name="q7"><span class="okey">A</span><span>fragrance</span></label>
+        <label class="olabel" id="L7-1" onclick="sel(7,1)"><input type="radio" name="q7"><span class="okey">B</span><span>layer</span></label>
+        <label class="olabel" id="L7-2" onclick="sel(7,2)"><input type="radio" name="q7"><span class="okey">C</span><span>generation</span></label>
+        <label class="olabel" id="L7-3" onclick="sel(7,3)"><input type="radio" name="q7"><span class="okey">D</span><span>function</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 29</div><div class="qtext">Good citizens are _______ for keeping their neighbourhood clean and safe.</div>
+      <div class="opts">
+        <label class="olabel" id="L8-0" onclick="sel(8,0)"><input type="radio" name="q8"><span class="okey">A</span><span>original</span></label>
+        <label class="olabel" id="L8-1" onclick="sel(8,1)"><input type="radio" name="q8"><span class="okey">B</span><span>responsible</span></label>
+        <label class="olabel" id="L8-2" onclick="sel(8,2)"><input type="radio" name="q8"><span class="okey">C</span><span>hard-working</span></label>
+        <label class="olabel" id="L8-3" onclick="sel(8,3)"><input type="radio" name="q8"><span class="okey">D</span><span>well-known</span></label>
+      </div></div>
+
+    <div class="qcard"><div class="qnum">Question 30</div><div class="qtext">The museum displays many _______ paintings created by the artist herself, not copies.</div>
+      <div class="opts">
+        <label class="olabel" id="L9-0" onclick="sel(9,0)"><input type="radio" name="q9"><span class="okey">A</span><span>original</span></label>
+        <label class="olabel" id="L9-1" onclick="sel(9,1)"><input type="radio" name="q9"><span class="okey">B</span><span>well-known</span></label>
+        <label class="olabel" id="L9-2" onclick="sel(9,2)"><input type="radio" name="q9"><span class="okey">C</span><span>hard-working</span></label>
+        <label class="olabel" id="L9-3" onclick="sel(9,3)"><input type="radio" name="q9"><span class="okey">D</span><span>responsible</span></label>
+      </div></div>
+
+    <div class="sec-header"><strong>IV. Rewrite Sentences (10 câu) – Tự luận</strong>Viết lại các câu sau, sử dụng cấu trúc Question word + to-V, sao cho nghĩa không đổi.</div>
+
+    <div class="qcard"><div class="qnum">Question 31</div><div class="qtext">I don't know what I should buy for the housewarming party.</div>
+      <div class="rw-prompt">→ I don't know <input class="rw-inp" id="rw-1" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 32</div><div class="qtext">She asked the police officer how she could get to the bus station.</div>
+      <div class="rw-prompt">→ She asked the police officer <input class="rw-inp" id="rw-2" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 33</div><div class="qtext">They haven't decided when they will clean up the neighbourhood.</div>
+      <div class="rw-prompt">→ They haven't decided <input class="rw-inp" id="rw-3" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 34</div><div class="qtext">He wondered who he should ask for advice about the workshop.</div>
+      <div class="rw-prompt">→ He wondered <input class="rw-inp" id="rw-4" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 35</div><div class="qtext">We don't know where we should buy traditional souvenirs.</div>
+      <div class="rw-prompt">→ We don't know <input class="rw-inp" id="rw-5" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 36</div><div class="qtext">Can you tell me how I can repair this electrical wire?</div>
+      <div class="rw-prompt">→ Can you tell me <input class="rw-inp" id="rw-6" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 37</div><div class="qtext">The artisans are not sure what they should do to preserve the technique.</div>
+      <div class="rw-prompt">→ The artisans are not sure <input class="rw-inp" id="rw-7" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 38</div><div class="qtext">I can't decide which gift I should choose for my neighbour.</div>
+      <div class="rw-prompt">→ I can't decide <input class="rw-inp" id="rw-8" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 39</div><div class="qtext">The tourists didn't know where they could find the famous craft village.</div>
+      <div class="rw-prompt">→ The tourists didn't know <input class="rw-inp" id="rw-9" placeholder="..."></div></div>
+
+    <div class="qcard"><div class="qnum">Question 40</div><div class="qtext">She hasn't decided when she will hold the community event.</div>
+      <div class="rw-prompt">→ She hasn't decided <input class="rw-inp" id="rw-10" placeholder="..."></div></div>
+
+    <div class="sec-header"><strong>V. Pronunciation (5 câu)</strong>Chọn từ có phần gạch chân được phát âm khác với các từ còn lại.</div>
+
+    <div class="qcard"><div class="qnum">Question 41</div><div class="opts">
+      <label class="olabel" id="L10-0" onclick="sel(10,0)"><input type="radio" name="q10"><span class="okey">A</span><span>p<u>a</u>ck</span></label>
+      <label class="olabel" id="L10-1" onclick="sel(10,1)"><input type="radio" name="q10"><span class="okey">B</span><span>ch<u>a</u>t</span></label>
+      <label class="olabel" id="L10-2" onclick="sel(10,2)"><input type="radio" name="q10"><span class="okey">C</span><span>ch<u>a</u>rt</span></label>
+      <label class="olabel" id="L10-3" onclick="sel(10,3)"><input type="radio" name="q10"><span class="okey">D</span><span>m<u>a</u>rry</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 42</div><div class="opts">
+      <label class="olabel" id="L11-0" onclick="sel(11,0)"><input type="radio" name="q11"><span class="okey">A</span><span>p<u>ar</u>k</span></label>
+      <label class="olabel" id="L11-1" onclick="sel(11,1)"><input type="radio" name="q11"><span class="okey">B</span><span>k<u>e</u>ttle</span></label>
+      <label class="olabel" id="L11-2" onclick="sel(11,2)"><input type="radio" name="q11"><span class="okey">C</span><span>ch<u>ar</u>t</span></label>
+      <label class="olabel" id="L11-3" onclick="sel(11,3)"><input type="radio" name="q11"><span class="okey">D</span><span><u>ar</u>tist</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 43</div><div class="opts">
+      <label class="olabel" id="L12-0" onclick="sel(12,0)"><input type="radio" name="q12"><span class="okey">A</span><span>c<u>a</u>ttle</span></label>
+      <label class="olabel" id="L12-1" onclick="sel(12,1)"><input type="radio" name="q12"><span class="okey">B</span><span>m<u>a</u>rry</span></label>
+      <label class="olabel" id="L12-2" onclick="sel(12,2)"><input type="radio" name="q12"><span class="okey">C</span><span>m<u>e</u>rry</span></label>
+      <label class="olabel" id="L12-3" onclick="sel(12,3)"><input type="radio" name="q12"><span class="okey">D</span><span>p<u>a</u>ck</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 44</div><div class="opts">
+      <label class="olabel" id="L13-0" onclick="sel(13,0)"><input type="radio" name="q13"><span class="okey">A</span><span>br<u>ea</u>d</span></label>
+      <label class="olabel" id="L13-1" onclick="sel(13,1)"><input type="radio" name="q13"><span class="okey">B</span><span>m<u>e</u>rry</span></label>
+      <label class="olabel" id="L13-2" onclick="sel(13,2)"><input type="radio" name="q13"><span class="okey">C</span><span>k<u>e</u>ttle</span></label>
+      <label class="olabel" id="L13-3" onclick="sel(13,3)"><input type="radio" name="q13"><span class="okey">D</span><span>ch<u>a</u>t</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 45</div><div class="opts">
+      <label class="olabel" id="L14-0" onclick="sel(14,0)"><input type="radio" name="q14"><span class="okey">A</span><span><u>ar</u>tist</span></label>
+      <label class="olabel" id="L14-1" onclick="sel(14,1)"><input type="radio" name="q14"><span class="okey">B</span><span>ch<u>ar</u>t</span></label>
+      <label class="olabel" id="L14-2" onclick="sel(14,2)"><input type="radio" name="q14"><span class="okey">C</span><span>c<u>a</u>ttle</span></label>
+      <label class="olabel" id="L14-3" onclick="sel(14,3)"><input type="radio" name="q14"><span class="okey">D</span><span>p<u>ar</u>k</span></label>
+    </div></div>
+
+    <div class="sec-header"><strong>VI. Word Stress (5 câu)</strong>Chọn từ có trọng âm khác với các từ còn lại.</div>
+
+    <div class="qcard"><div class="qnum">Question 46</div><div class="opts">
+      <label class="olabel" id="L15-0" onclick="sel(15,0)"><input type="radio" name="q15"><span class="okey">A</span><span>suburb</span></label>
+      <label class="olabel" id="L15-1" onclick="sel(15,1)"><input type="radio" name="q15"><span class="okey">B</span><span>neighbour</span></label>
+      <label class="olabel" id="L15-2" onclick="sel(15,2)"><input type="radio" name="q15"><span class="okey">C</span><span>advice</span></label>
+      <label class="olabel" id="L15-3" onclick="sel(15,3)"><input type="radio" name="q15"><span class="okey">D</span><span>lantern</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 47</div><div class="opts">
+      <label class="olabel" id="L16-0" onclick="sel(16,0)"><input type="radio" name="q16"><span class="okey">A</span><span>repair</span></label>
+      <label class="olabel" id="L16-1" onclick="sel(16,1)"><input type="radio" name="q16"><span class="okey">B</span><span>garbage</span></label>
+      <label class="olabel" id="L16-2" onclick="sel(16,2)"><input type="radio" name="q16"><span class="okey">C</span><span>property</span></label>
+      <label class="olabel" id="L16-3" onclick="sel(16,3)"><input type="radio" name="q16"><span class="okey">D</span><span>uniform</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 48</div><div class="opts">
+      <label class="olabel" id="L17-0" onclick="sel(17,0)"><input type="radio" name="q17"><span class="okey">A</span><span>purpose</span></label>
+      <label class="olabel" id="L17-1" onclick="sel(17,1)"><input type="radio" name="q17"><span class="okey">B</span><span>protect</span></label>
+      <label class="olabel" id="L17-2" onclick="sel(17,2)"><input type="radio" name="q17"><span class="okey">C</span><span>function</span></label>
+      <label class="olabel" id="L17-3" onclick="sel(17,3)"><input type="radio" name="q17"><span class="okey">D</span><span>layer</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 49</div><div class="opts">
+      <label class="olabel" id="L18-0" onclick="sel(18,0)"><input type="radio" name="q18"><span class="okey">A</span><span>instruct</span></label>
+      <label class="olabel" id="L18-1" onclick="sel(18,1)"><input type="radio" name="q18"><span class="okey">B</span><span>hospital</span></label>
+      <label class="olabel" id="L18-2" onclick="sel(18,2)"><input type="radio" name="q18"><span class="okey">C</span><span>village</span></label>
+      <label class="olabel" id="L18-3" onclick="sel(18,3)"><input type="radio" name="q18"><span class="okey">D</span><span>local</span></label>
+    </div></div>
+
+    <div class="qcard"><div class="qnum">Question 50</div><div class="opts">
+      <label class="olabel" id="L19-0" onclick="sel(19,0)"><input type="radio" name="q19"><span class="okey">A</span><span>pottery</span></label>
+      <label class="olabel" id="L19-1" onclick="sel(19,1)"><input type="radio" name="q19"><span class="okey">B</span><span>national</span></label>
+      <label class="olabel" id="L19-2" onclick="sel(19,2)"><input type="radio" name="q19"><span class="okey">C</span><span>attraction</span></label>
+      <label class="olabel" id="L19-3" onclick="sel(19,3)"><input type="radio" name="q19"><span class="okey">D</span><span>natural</span></label>
+    </div></div>
+
+    <div style="text-align:center;padding:30px 0 20px;">
+      <button class="btn-sub" onclick="submitQuiz()" style="padding:16px 56px;">Nộp bài &amp; Xem kết quả</button>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <span class="nav-info">Đã làm (trắc nghiệm): <span id="doneCount">0</span>/30</span>
+    <button class="btn-sub" onclick="submitQuiz()">Nộp bài</button>
+  </div>
+</div>
+
+<div id="result">
+  <div class="res-hdr">
+    <h2 id="rName"></h2>
+    <div class="res-sub" id="rSub"></div>
+    <div class="sc-circle"><div class="sc-num" id="rPct"></div><div class="sc-tot" id="rTot"></div></div>
+    <div class="res-stats">
+      <div class="stat-box"><div class="val" id="rMC"></div><div class="lbl">MC đúng</div></div>
+      <div class="stat-box"><div class="val" id="rOpen"></div><div class="lbl">Tự luận đúng</div></div>
+      <div class="stat-box"><div class="val" id="rW"></div><div class="lbl">Sai</div></div>
+      <div class="stat-box" style="background:rgba(243,156,18,0.25)"><div class="val" id="rRetry">0</div><div class="lbl">Làm lại</div></div>
+      <div class="stat-box"><div class="val" id="rTime"></div><div class="lbl">Thời gian</div></div>
+    </div>
+  </div>
+
+  <div id="retryBanner" style="display:none;padding:16px 16px 0;">
+    <div class="retry-banner">
+      <div class="retry-badge" id="retryBadge">Lần làm: 1</div>
+      <h3>⚠️ Cần làm lại!</h3>
+      <p id="retryMsg"></p>
+      <button class="btn-retry" onclick="retryAll()">🔄 Làm lại toàn bộ đề</button>
+    </div>
+  </div>
+
+  <div class="res-body">
+    <button class="pbtn" onclick="window.print()">📸 In / Lưu kết quả</button>
+    <div class="rst">📊 Kết quả tổng hợp</div>
+    <div class="score-summary" id="scoreSummary"></div>
+
+    <div class="rst">I. Phrasal Verbs – Tự động chấm</div>
+    <div id="pvResult"></div>
+
+    <div class="rst">II. Word Form – Tự động chấm</div>
+    <div id="wfResult"></div>
+
+    <div class="rst">III. Vocabulary – Multiple Choice</div>
+    <div id="vocabResult"></div>
+
+    <div class="rst">IV. Rewrite Sentences – Tự động chấm</div>
+    <div id="rwResult"></div>
+
+    <div class="rst">V. Pronunciation</div>
+    <div id="pronResult"></div>
+
+    <div class="rst">VI. Word Stress</div>
+    <div id="stressResult"></div>
+  </div>
+</div>
+
+<script>
+const PV_ANS = {
+  1: ["moved in"],
+  2: ["find out"],
+  3: ["passed down"],
+  4: ["broke down"],
+  5: ["cut down on"],
+  6: ["run out of"],
+  7: ["look around","looked around"],
+  8: ["get on with"],
+  9: ["take care of"],
+  10: ["come back"]
+};
+const PV_TEXT = {
+  1:"The Smiths just ___ to their new house in the suburb last weekend.",
+  2:"We need to ___ how to repair the broken water pipe before it floods the kitchen.",
+  3:"My grandfather always ___ his fishing skills to the younger members of the family.",
+  4:"The old generator suddenly ___ during the storm, leaving us without electricity.",
+  5:"You should ___ the amount of sugar you eat every day to stay healthy.",
+  6:"We can't make spring rolls today because we have ___ rice paper.",
+  7:"The tourists decided to ___ the old craft village before it got dark.",
+  8:"It's important to ___ your neighbours so that you can build a friendly community.",
+  9:"Who will ___ the children while you are away on the business trip?",
+  10:"After the school trip, the students will ___ to school by 5 p.m."
+};
+
+const WF_ANS = {
+  1: ["communal","community"],
+  2: ["responsibility"],
+  3: ["protection"],
+  4: ["instructions","instruction"],
+  5: ["preservation"],
+  6: ["symbolises","symbolizes"],
+  7: ["originally"],
+  8: ["generations","generation"],
+  9: ["neighbourhood","neighborhood"],
+  10: ["traditional"]
+};
+const WF_TEXT = {
+  1:"People in this area enjoy many ___ activities. (COMMUNITY)",
+  2:"Looking after the environment is everyone's ___. (RESPONSIBLE)",
+  3:"Firefighters provide ___ for the whole neighbourhood. (PROTECT)",
+  4:"The police officer gave clear ___ on how to sort rubbish. (INSTRUCT)",
+  5:"The ___ of old crafts like pottery is very important. (PRESERVE)",
+  6:"The lotus flower often ___ purity in Vietnamese culture. (SYMBOL)",
+  7:"This recipe has remained the same since it was ___ created. (ORIGINAL)",
+  8:"Older ___ often teach traditional skills to younger people. (GENERATE)",
+  9:"My ___ is a friendly place with lots of community spirit. (NEIGHBOUR)",
+  10:"These lanterns have a long ___ history. (TRADITION)"
+};
+
+const VOCAB_ANS = {0:1, 1:0, 2:0, 3:0, 4:0, 5:1, 6:0, 7:0, 8:1, 9:0};
+
+const RW_ANS = {
+  1: ["what to buy for the housewarming party"],
+  2: ["how to get to the bus station"],
+  3: ["when to clean up the neighbourhood","when to clean up the neighborhood"],
+  4: ["who to ask for advice about the workshop"],
+  5: ["where to buy traditional souvenirs"],
+  6: ["how to repair this electrical wire"],
+  7: ["what to do to preserve the technique"],
+  8: ["which gift to choose for my neighbour","which gift to choose for my neighbor"],
+  9: ["where to find the famous craft village"],
+  10: ["when to hold the community event"]
+};
+const RW_TEXT = {
+  1:"I don't know what I should buy for the housewarming party. → I don't know ___",
+  2:"She asked the police officer how she could get to the bus station. → She asked the police officer ___",
+  3:"They haven't decided when they will clean up the neighbourhood. → They haven't decided ___",
+  4:"He wondered who he should ask for advice about the workshop. → He wondered ___",
+  5:"We don't know where we should buy traditional souvenirs. → We don't know ___",
+  6:"Can you tell me how I can repair this electrical wire? → Can you tell me ___",
+  7:"The artisans are not sure what they should do to preserve the technique. → The artisans are not sure ___",
+  8:"I can't decide which gift I should choose for my neighbour. → I can't decide ___",
+  9:"The tourists didn't know where they could find the famous craft village. → The tourists didn't know ___",
+  10:"She hasn't decided when she will hold the community event. → She hasn't decided ___"
+};
+
+const PRON_ANS = {10:2, 11:1, 12:2, 13:0, 14:2};
+const PRON_HINT = {
+  10:"chart /ɑː/ khác với pack/chat/marry đều có âm /æ/.",
+  11:"kettle /e/ khác với park/chart/artist đều có âm /ɑː/.",
+  12:"merry /e/ khác với cattle/marry/pack đều có âm /æ/.",
+  13:"chat /æ/ khác với bread/merry/kettle đều có âm /e/.",
+  14:"cattle /æ/ khác với artist/chart/park đều có âm /ɑː/."
+};
+
+const STRESS_ANS = {15:2, 16:0, 17:1, 18:0, 19:2};
+const STRESS_HINT = {
+  15:"advice trọng âm rơi vào âm tiết 2, còn lại rơi vào âm tiết 1.",
+  16:"repair trọng âm rơi vào âm tiết 2, còn lại rơi vào âm tiết 1.",
+  17:"protect trọng âm rơi vào âm tiết 2, còn lại rơi vào âm tiết 1.",
+  18:"instruct trọng âm rơi vào âm tiết 2, còn lại rơi vào âm tiết 1.",
+  19:"attraction trọng âm rơi vào âm tiết 2, còn lại rơi vào âm tiết 1."
+};
+
+const K=['A','B','C','D'];
+const TOTAL_TIME=45*60;
+let tI,st,el=0,mc={},retryCount=0,name='';
+
+function startQuiz(){
+  name=document.getElementById('studentName').value.trim();
+  if(!name){alert('Vui lòng nhập họ và tên!');return;}
+  document.getElementById('hName').textContent=name;
+  document.getElementById('intro').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  st=Date.now();
+  tI=setInterval(tick,1000);
+}
+
+function sel(qi,oi){
+  mc[qi]=oi;
+  for(let j=0;j<4;j++){const l=document.getElementById('L'+qi+'-'+j);if(l)l.classList.toggle('sel',j===oi);}
+  updateProgress();
+}
+
+function updateProgress(){
+  const done=Object.keys(mc).length;
+  document.getElementById('pbFill').style.width=(done/20*100)+'%';
+  document.getElementById('progText').textContent=done+'/20 MC';
+  document.getElementById('doneCount').textContent=done;
+}
+
+function tick(){
+  el=Math.floor((Date.now()-st)/1000);
+  const r=TOTAL_TIME-el;
+  if(r<=0){submitQuiz();return;}
+  const m=Math.floor(r/60).toString().padStart(2,'0'),s=(r%60).toString().padStart(2,'0');
+  const tb=document.getElementById('timer');
+  tb.textContent=m+':'+s;
+  if(r<=300)tb.classList.add('urgent');else tb.classList.remove('urgent');
+}
+
+function normalize(s){
+  return s.toLowerCase().replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim();
+}
+
+function checkAnswer(val, answers){
+  if(!val) return false;
+  const v=normalize(val);
+  return answers.some(a=>normalize(a)===v);
+}
+
+function submitQuiz(){
+  clearInterval(tI);
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+
+  let mcCorrect=0, mcWrong=0;
+  let openCorrect=0, openTotal=30;
+
+  const pvDiv=document.getElementById('pvResult'); pvDiv.innerHTML='';
+  let pvOk=0;
+  for(let i=1;i<=10;i++){
+    const inp=document.getElementById('pv-'+i);
+    const val=inp?inp.value.trim():'';
+    const ok=checkAnswer(val, PV_ANS[i]);
+    if(ok){pvOk++;openCorrect++;}
+    const card=document.createElement('div');
+    card.className='rcard '+(val.length===0?'open':ok?'ok':'no');
+    card.innerHTML='<div class="rq">Q'+i+'. '+PV_TEXT[i]+'</div>'+
+      '<div style="font-size:13px;margin-top:4px;">'+(val.length===0?'<span style="color:#b08040;font-weight:600">⚠ Chưa trả lời</span>':'Bạn viết: <em style="color:'+(ok?'var(--green)':'var(--red)')+'">'+val+'</em>')+'</div>'+
+      '<div class="ak">✔ Đáp án: <strong>'+PV_ANS[i][0]+'</strong></div>';
+    pvDiv.appendChild(card);
+  }
+
+  const wfDiv=document.getElementById('wfResult'); wfDiv.innerHTML='';
+  let wfOk=0;
+  for(let i=1;i<=10;i++){
+    const inp=document.getElementById('wf-'+i);
+    const val=inp?inp.value.trim():'';
+    const ok=checkAnswer(val, WF_ANS[i]);
+    if(ok){wfOk++;openCorrect++;}
+    const card=document.createElement('div');
+    card.className='rcard '+(val.length===0?'open':ok?'ok':'no');
+    card.innerHTML='<div class="rq">Q'+(i+10)+'. '+WF_TEXT[i]+'</div>'+
+      '<div style="font-size:13px;margin-top:4px;">'+(val.length===0?'<span style="color:#b08040;font-weight:600">⚠ Chưa trả lời</span>':'Bạn viết: <em style="color:'+(ok?'var(--green)':'var(--red)')+'">'+val+'</em>')+'</div>'+
+      '<div class="ak">✔ Đáp án: <strong>'+WF_ANS[i][0]+'</strong></div>';
+    wfDiv.appendChild(card);
+  }
+
+  const vocabDiv=document.getElementById('vocabResult'); vocabDiv.innerHTML='';
+  for(let i=0;i<10;i++){
+    const cor=VOCAB_ANS[i], cho=mc[i], ok=cho===cor;
+    if(ok)mcCorrect++;else mcWrong++;
+    const card=document.createElement('div');
+    card.className='rcard '+(ok?'ok':'no');
+    card.innerHTML='<div class="rq">Question '+(21+i)+' '+(ok?'✅':'❌')+'</div>'+
+      (cho!==undefined?'<div class="'+(ok?'ra':'rno')+'">Bạn chọn: '+K[cho]+'</div>':'<div class="rno">Chưa trả lời</div>')+
+      (!ok?'<div class="ak">Đáp án đúng: '+K[cor]+'</div>':'');
+    vocabDiv.appendChild(card);
+  }
+
+  const rwDiv=document.getElementById('rwResult'); rwDiv.innerHTML='';
+  let rwOk=0;
+  for(let i=1;i<=10;i++){
+    const inp=document.getElementById('rw-'+i);
+    const val=inp?inp.value.trim():'';
+    const ok=checkAnswer(val, RW_ANS[i]);
+    if(ok){rwOk++;openCorrect++;}
+    const card=document.createElement('div');
+    card.className='rcard '+(val.length===0?'open':ok?'ok':'no');
+    card.innerHTML='<div class="rq">Q'+(i+30)+'. '+RW_TEXT[i]+'</div>'+
+      '<div style="font-size:13px;margin-top:4px;">'+(val.length===0?'<span style="color:#b08040;font-weight:600">⚠ Chưa trả lời</span>':'Bạn viết: <em style="color:'+(ok?'var(--green)':'var(--red)')+'">'+val+'</em>')+'</div>'+
+      '<div class="ak">✔ Đáp án gợi ý: <strong>'+RW_ANS[i][0]+'</strong></div>';
+    rwDiv.appendChild(card);
+  }
+
+  const pronDiv=document.getElementById('pronResult'); pronDiv.innerHTML='';
+  for(let i=10;i<15;i++){
+    const cor=PRON_ANS[i], cho=mc[i], ok=cho===cor;
+    if(ok)mcCorrect++;else mcWrong++;
+    const card=document.createElement('div');
+    card.className='rcard '+(ok?'ok':'no');
+    card.innerHTML='<div class="rq">Question '+(i+31)+' '+(ok?'✅':'❌')+'</div>'+
+      (cho!==undefined?'<div class="'+(ok?'ra':'rno')+'">Bạn chọn: '+K[cho]+'</div>':'<div class="rno">Chưa trả lời</div>')+
+      (!ok?'<div class="ak">Đáp án đúng: '+K[cor]+'</div>':'')+
+      '<div class="rh">💡 '+PRON_HINT[i]+'</div>';
+    pronDiv.appendChild(card);
+  }
+
+  const stressDiv=document.getElementById('stressResult'); stressDiv.innerHTML='';
+  for(let i=15;i<20;i++){
+    const cor=STRESS_ANS[i], cho=mc[i], ok=cho===cor;
+    if(ok)mcCorrect++;else mcWrong++;
+    const card=document.createElement('div');
+    card.className='rcard '+(ok?'ok':'no');
+    card.innerHTML='<div class="rq">Question '+(i+31)+' '+(ok?'✅':'❌')+'</div>'+
+      (cho!==undefined?'<div class="'+(ok?'ra':'rno')+'">Bạn chọn: '+K[cho]+'</div>':'<div class="rno">Chưa trả lời</div>')+
+      (!ok?'<div class="ak">Đáp án đúng: '+K[cor]+'</div>':'')+
+      '<div class="rh">💡 '+STRESS_HINT[i]+'</div>';
+    stressDiv.appendChild(card);
+  }
+
+  const em=Math.floor(el/60).toString().padStart(2,'0');
+  const es=(el%60).toString().padStart(2,'0');
+  const totalMC=20;
+  const totalQ=totalMC+openTotal;
+  const totalRight=mcCorrect+openCorrect;
+  const totalWrong=totalQ-totalRight;
+  const pct=Math.round(totalRight/totalQ*100);
+
+  document.getElementById('rName').textContent=name;
+  document.getElementById('rSub').textContent='Unit 1: Local Community | Lần '+(retryCount+1)+' | '+new Date().toLocaleTimeString('vi-VN');
+  document.getElementById('rPct').textContent=pct+'%';
+  document.getElementById('rTot').textContent=totalRight+'/'+totalQ+' câu';
+  document.getElementById('rMC').textContent=mcCorrect+'/'+totalMC;
+  document.getElementById('rOpen').textContent=openCorrect+'/'+openTotal;
+  document.getElementById('rW').textContent=totalWrong;
+  document.getElementById('rRetry').textContent=retryCount;
+  document.getElementById('rTime').textContent=em+':'+es;
+
+  const vocabRight=[0,1,2,3,4,5,6,7,8,9].filter(function(i){return mc[i]===VOCAB_ANS[i];}).length;
+  const pronRight=[10,11,12,13,14].filter(function(i){return mc[i]===PRON_ANS[i];}).length;
+  const stressRight=[15,16,17,18,19].filter(function(i){return mc[i]===STRESS_ANS[i];}).length;
+
+  document.getElementById('scoreSummary').innerHTML=
+    '<div class="srow"><span class="slabel">Họ và tên</span><span class="sval">'+name+'</span></div>'+
+    '<div class="srow"><span class="slabel">I. Phrasal Verbs</span><span class="sval '+(pvOk===10?'ok':'no')+'">'+pvOk+'/10</span></div>'+
+    '<div class="srow"><span class="slabel">II. Word Form</span><span class="sval '+(wfOk===10?'ok':'no')+'">'+wfOk+'/10</span></div>'+
+    '<div class="srow"><span class="slabel">III. Vocabulary</span><span class="sval '+(vocabRight===10?'ok':'no')+'">'+vocabRight+'/10</span></div>'+
+    '<div class="srow"><span class="slabel">IV. Rewrite</span><span class="sval '+(rwOk===10?'ok':'no')+'">'+rwOk+'/10</span></div>'+
+    '<div class="srow"><span class="slabel">V. Pronunciation</span><span class="sval">'+pronRight+'/5</span></div>'+
+    '<div class="srow"><span class="slabel">VI. Word Stress</span><span class="sval">'+stressRight+'/5</span></div>'+
+    '<div class="srow"><span class="slabel"><strong>TỔNG ĐIỂM</strong></span><span class="sval ok" style="font-size:18px;">'+totalRight+'/50 ('+pct+'%)</span></div>'+
+    '<div class="srow"><span class="slabel">Thời gian làm</span><span class="sval">'+em+':'+es+'</span></div>'+
+    '<div class="srow"><span class="slabel">Số lần làm lại</span><span class="sval">'+retryCount+'</span></div>';
+
+  const hasOpenWrong = openCorrect < openTotal;
+  const needRetry = totalWrong > 10 || hasOpenWrong;
+  const banner=document.getElementById('retryBanner');
+  if(needRetry){
+    banner.style.display='block';
+    document.getElementById('retryBadge').textContent='Lần làm: '+(retryCount+1);
+    let reasons=[];
+    if(totalWrong>10) reasons.push('sai <strong>'+totalWrong+' câu</strong> (cần sai ≤ 10)');
+    if(hasOpenWrong) reasons.push('còn <strong>'+(openTotal-openCorrect)+' câu tự luận chưa đúng</strong>');
+    document.getElementById('retryMsg').innerHTML='Bạn '+reasons.join(' và ')+'.<br>Xem lại các câu sai bên dưới, hiểu rồi bấm <strong>Làm lại toàn bộ đề</strong>!';
+  } else {
+    banner.style.display='none';
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function retryAll(){
+  retryCount++;
+  document.getElementById('result').style.display='none';
+  document.getElementById('quiz').style.display='block';
+
+  for(let i=0;i<20;i++){
+    for(let j=0;j<4;j++){const l=document.getElementById('L'+i+'-'+j);if(l)l.classList.remove('sel');}
+    const chk=document.querySelector('input[name="q'+i+'"]:checked');if(chk)chk.checked=false;
+  }
+  for(let i=1;i<=10;i++){
+    const pv=document.getElementById('pv-'+i); if(pv)pv.value='';
+    const wf=document.getElementById('wf-'+i); if(wf)wf.value='';
+    const rw=document.getElementById('rw-'+i); if(rw)rw.value='';
+  }
+
+  mc={};
+  document.getElementById('pbFill').style.width='0%';
+  document.getElementById('progText').textContent='0/20 MC';
+  document.getElementById('doneCount').textContent='0';
+  document.getElementById('timer').textContent='45:00';
+  document.getElementById('timer').classList.remove('urgent');
+  el=0;st=Date.now();clearInterval(tI);tI=setInterval(tick,1000);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
